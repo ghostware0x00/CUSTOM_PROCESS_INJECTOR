@@ -1,1 +1,1 @@
-cl /EHsc /std:c++17 /Isrc src\main.cpp src\memory\MemoryInspector.cpp src\memory\MemoryRegion.cpp src\process\ProcessManager.cpp
+cl /EHsc /std:c++17 /Isrc src\main.cpp src\process\ProcessManager.cpp src\memory\MemoryInspector.cpp src\memory\MemoryRegion.cpp /Fe:Injector.exe

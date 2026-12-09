@@ -22,7 +22,6 @@ bool ProcessManager::ValidateProcessById(DWORD targetPID) {
 
 
 bool ProcessManager::ChooseProcess(const std::vector<ProcessInfo>& processes, DWORD targetPID) {
-    std::wcout << L"Enter Process PID: ";
     // Search the previously enumerated process list
     const ProcessInfo* selectedProcess = nullptr;
     for (const auto& p : processes) {
