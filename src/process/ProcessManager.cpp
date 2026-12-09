@@ -42,10 +42,10 @@ bool ProcessManager::ChooseProcess(const std::vector<ProcessInfo>& processes, DW
     }
     // Display selected process information
     std::wcout << L"<----------------- SELECTED PROCESS ----------------->\n";
-    std::wcout << L"* Process Name: " << selectedProcess->processName << std::endl;
-    std::wcout << L"* Process PID: " << selectedProcess->processId << std::endl;
-    std::wcout << L"* Process Parent PID: " << selectedProcess->parentProcessId << std::endl;
-    std::wcout << L"* Process Thread Count: " << selectedProcess->threadCount << std::endl;
+    std::wcout << L"[+] Process Name: " << selectedProcess->processName << std::endl;
+    std::wcout << L"[+] Process PID: " << selectedProcess->processId << std::endl;
+    std::wcout << L"[+] Process Parent PID: " << selectedProcess->parentProcessId << std::endl;
+    std::wcout << L"[+] Process Thread Count: " << selectedProcess->threadCount << std::endl;
     std::wcout << L"<------------------ x ----------------->\n";
     return true;
 }
@@ -78,7 +78,7 @@ void ProcessManager::DisplayProcesses(
 
 bool ProcessManager::EnumerateProcesses(std::vector<ProcessInfo>& processes) {
     processes.clear();
-    HANDLE pS = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+    HANDLE pS = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0); // taking snapshot of all the processes running in the system
     if (pS == INVALID_HANDLE_VALUE) {
         DWORD error = GetLastError();
         std::wcout << L"[!] Failed to take process snapshot\n";
