@@ -1,8 +1,54 @@
 #include "Payload.h"
+#include <Windows.h>
 
 extern "C" __declspec(dllexport) void hello(){
     std::wcout << L"[+] my custom dll code for testing purposes" << std::endl;
 }
+
+extern "C" __declspec(dllexport) void startShell(){
+    STARTUPINFOW startupInfo = {0};
+    startupInfo.cb = sizeof(startupInfo);
+    startupInfo.dwFlags = STARTF_USESHOWWINDOW;
+    startupInfo.wShowWindow = SW_SHOW;
+
+    PROCESS_INFORMATION processInfo = {0};
+
+    wchar_t cmdPath[MAX_PATH] = {0};
+    DWORD pathLength = GetEnvironmentVariableW(L"ComSpec", cmdPath, MAX_PATH);
+    if (pathLength == 0 || pathLength >= MAX_PATH) {
+        wchar_t systemDirectory[MAX_PATH] = {0};
+        UINT directoryLength = GetSystemDirectoryW(systemDirectory, MAX_PATH);
+        if (directoryLength == 0 || directoryLength >= MAX_PATH) {
+            std::wcout << L"[!] failed to locate the Windows system directory" << std::endl;
+            std::wcout << L"Error status code: " << GetLastError() << std::endl;
+            return;
+        }
+
+        swprintf_s(cmdPath, MAX_PATH, L"%s\\cmd.exe", systemDirectory);
+    }
+
+    if (!CreateProcessW(
+            cmdPath,
+            NULL,
+            NULL,
+            NULL,
+            FALSE,
+            CREATE_NEW_CONSOLE,
+            NULL,
+            NULL,
+            &startupInfo,
+            &processInfo)) {
+        DWORD error = GetLastError();
+        std::wcout << L"[!] failed to start cmd.exe process" << std::endl;
+        std::wcout << L"Error status code: " << error << std::endl;
+        return;
+    }
+
+    CloseHandle(processInfo.hProcess);
+    CloseHandle(processInfo.hThread);
+}
+
+
 
 /*
 

