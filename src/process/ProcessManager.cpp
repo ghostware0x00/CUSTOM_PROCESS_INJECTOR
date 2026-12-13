@@ -50,9 +50,7 @@ bool ProcessManager::ChooseProcess(const std::vector<ProcessInfo>& processes, DW
 }
 
 
-void ProcessManager::DisplayProcesses(
-    const std::vector<ProcessInfo>& processes
-) {
+void ProcessManager::DisplayProcesses(const std::vector<ProcessInfo>& processes){
     std::wcout << L"Total Running Processes: "
                << processes.size() << std::endl;
 

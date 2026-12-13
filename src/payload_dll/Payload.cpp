@@ -1,4 +1,4 @@
-#include "payload_dll/Payload.h"
+#include "Payload.h"
 
 extern "C" __declspec(dllexport) void hello(){
     std::wcout << L"[+] my custom dll code for testing purposes" << std::endl;

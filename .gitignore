@@ -1,4 +1,49 @@
+
+# Test build directory (remove if you want to track test sources)
 test/
+
+# CMake build directories
+build/
+cmake-build-*/
+
+# Compiled binaries and artifacts
+*.exe
+*.dll
 *.obj
-*.exp
+*.o
 *.lib
+*.exp
+*.pdb
+*.ilk
+*.pch
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.user
+*.vcxproj.filters
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+CTestTestfile.cmake
+
+# Logs and test output
+*.log
+test/output.txt
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# OS generated files
+Thumbs.db
+.DS_Store
+
+# Optional personal notes
+# todo.md

@@ -3,47 +3,26 @@
 #include "cli/menu.h"
 
 
-void Menu::cli(){
-    std::wcout << L"---------------------------------" << std::endl;
-    std::wcout << L"|0. Exit                         |" << std::endl;
-    std::wcout << L"|1. list all processes           |" << std::endl;
-    std::wcout << L"|2. memory inspect by PID        |" << std::endl;
-    std::wcout << L"|4. process injection            |" << std::endl;
-    std::wcout << L"---------------------------------" << std::endl;
-}
-
-
 int wmain(){
-    // ProcessManager manager;
-    // std::vector<ProcessInfo> processes;
-    // if(!manager.EnumerateProcesses(processes)){
-    //     std::wcout << "[!] process enumeration failed" << std::endl;
-    //     return 1;
-    // }
     ProcessManager manager;
     std::vector<ProcessInfo> processes;
-    int choice;
-    char retry = '\0';
+    int choice = 0;
     while(true){
         Menu::cli();
         std::cout << "Enter your choice: ";
+        std::cin >> choice;
         switch(choice){
             case 0:{
                 std::wcout << L"[-] exiting program" << std::endl;
                 exit(0);
             }
             case 1:{
-                while(true){
-                    std::wcout << L"Do you want to list all currently running processes(Y/N)? ";
-                    std::cin >> retry;
-                    if(retry != 'Y')
-                        break;
-                    if(!manager.EnumerateProcesses(processes)){
-                        std::wcout << "[!] process enumeration failed" << std::endl;
-                        break;
-                    }
-                    manager.DisplayProcesses(processes);
+                if (!manager.EnumerateProcesses(processes)){
+                    std::wcout << L"[!] Process enumeration failed\n";
+                    break;
                 }
+                manager.DisplayProcesses(processes);
+                break;
             }
             case 2:{
                 if(processes.empty()){
@@ -57,39 +36,27 @@ int wmain(){
                     std::wcout << "[!] failed to choose process" << std::endl;
                     break;
                 }
+                MemoryInspector mem1;
+                if(!mem1.VirtualAddrMapping(targetPID))
+                    break;
+                std::wcout << L"[+] process virtual address space inspection completed" << std::endl;
                 break;
             }
             case 3:{
-                break;
-            }
-            case 4:{
+                // testing custom dll loading
+                HMODULE payloadDll = LoadLibraryW(L"Payload.dll");
+                if(payloadDll == nullptr){
+                    std::wcout << "[!] payload.dll loading failed" << std::endl;
+                    return 4;
+                }
+                std::wcout << "[+] payload.dll loading was sucessfull" << std::endl;
+                FreeLibrary(payloadDll);
                 break;
             }
             default:
                 std::cout << "[!] INVALID CHOICE" << std::endl;
         }
-        
     }
-    // manager.DisplayProcesses(processes);
-    // DWORD targetPID;
-    // std::wcout << "enter process PID: ";
-    // std::cin >> targetPID;
-    // if(!manager.ChooseProcess(processes, targetPID)){
-    //     std::wcout << "[!] failed to choose process" << std::endl;
-    //     return 2;
-    // }
-    MemoryInspector mem1;
-    if(!mem1.VirtualAddrMapping(targetPID)){
-        return 3;
-    }
-    // testing custom dll loading
-    HMODULE payloadDll = LoadLibraryW(L"src\\payload_dll\\Payload.dll");
-    if(payloadDll == nullptr){
-        std::wcout << "[!] payload.dll loading failed" << std::endl;
-        return 4;
-    }
-    std::wcout << "[+] payload.dll loading was sucessfull" << std::endl;
-    FreeLibrary(payloadDll);
     // GetProcAddress(payloadDll, "hello"); // this function name has to be in ANSII 
     // void(*hello)() = reinterpret_cast<void(*)()>(GetProcAddress(payloadDll, "hello"));
     // // we are creating a function pointer so void(*) and the () is the parameter braces and this void hello() doesnt have any
